@@ -1,18 +1,18 @@
-# Usa un'immagine base Python
-FROM python:3.8-slim
+FROM python:3.12-slim
 
-# Imposta la directory di lavoro
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
 WORKDIR /app
 
-# Copia il file requirements.txt e installa le dipendenze
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
+    && useradd --create-home --uid 10001 appuser
 
-# Copia il resto dell'applicazione
-COPY . .
+COPY --chown=appuser:appuser app.py .
 
-# Espone la porta su cui Flask gira
+USER appuser
+
 EXPOSE 5000
 
-# Comando per avviare l'app Flask
 CMD ["python", "app.py"]
