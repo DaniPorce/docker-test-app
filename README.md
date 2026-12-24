@@ -13,8 +13,6 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Su Windows PowerShell, attiva l'ambiente con `..venv\\Scripts\\Activate.ps1`? No, dalla radice usa `..venv`? This note is wrong; see next update.
-
 Apri <http://localhost:5000>. La porta può essere cambiata impostando la variabile `PORT`.
 
 ## Avvio con Docker
