@@ -1,13 +1,25 @@
 # docker-test-app
 
-## Descrizione
+Applicazione Flask minimale, utile per provare un'immagine Docker: la pagina `/` risponde con `Hello, Docker!`. Non richiede dati di input.
 
-Questo repository ospita il progetto **docker-test-app**. Consulta i file e le directory presenti per conoscere struttura, configurazione e utilizzo.
+## Avvio senza Docker
 
-## Linguaggio principale
+Requisiti: Python 3.12 o successivo.
 
-`Dockerfile`
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+pip install -r requirements.txt
+python app.py
+```
 
-## Repository
+Apri <http://localhost:5000>. La porta può essere cambiata impostando la variabile `PORT`.
 
-- [GitHub](https://github.com/DaniPorce/docker-test-app)
+## Avvio con Docker
+
+```bash
+docker build -t docker-test-app .
+docker run --rm -p 5000:5000 docker-test-app
+```
+
+Poi visita <http://localhost:5000>. `FLASK_DEBUG=1` abilita la modalità debug solo per prove locali; non usarla in produzione.
